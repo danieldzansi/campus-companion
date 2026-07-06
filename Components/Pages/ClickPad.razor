@@ -1,0 +1,73 @@
+
+@page "/click-pad"
+
+@rendermode InteractiveServer
+
+<PageTitle>Click Pad</PageTitle>
+
+<h1>Click Pad</h1>
+
+<h2>Count: @count</h2>
+
+<p>
+    Count is
+    <strong>@CountType</strong>
+</p>
+
+<button class="btn btn-primary"
+        @onclick="Increment">
+    +1
+</button>
+
+<button class="btn btn-success"
+        @onclick="@(e => Add(5))">
+    +5
+</button>
+
+<button class="btn btn-warning"
+        @onclick="Reset">
+    Reset
+</button>
+
+<button class="btn btn-info"
+        @onclick="SaveAsync"
+        disabled="@isSaving">
+
+    @(isSaving ? "Saving..." : "Save")
+
+</button>
+
+@code {
+
+    private int count;
+
+    private bool isSaving;
+
+    private string CountType => count % 2 == 0 ? "Even" : "Odd";
+
+    private void Increment()
+    {
+        count++;
+    }
+
+    private void Add(int amount)
+    {
+        count += amount;
+    }
+
+    private void Reset()
+    {
+        count = 0;
+    }
+
+    private async Task SaveAsync()
+    {
+        isSaving = true;
+
+        await Task.Delay(1000);
+
+        isSaving = false;
+    }
+
+}
+

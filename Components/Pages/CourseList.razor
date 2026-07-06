@@ -1,0 +1,100 @@
+@page "/courses"
+
+<PageTitle>Course List</PageTitle>
+
+<h1>Course List</h1>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Credits</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @* Loop through every course and display one table row *@
+
+        @foreach (var course in courses)
+        {
+            <tr>
+                <td>@course.Code</td>
+
+                <td>@course.Title</td>
+
+                <td>@course.Credits</td>
+
+                <td>
+
+                    @if (course.Credits >= 3)
+                    {
+                        <span style="color:green;font-weight:bold;">
+                            Major
+                        </span>
+                    }
+
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+<h3>
+    Total Credit Hours:
+    @(courses.Sum(c => c.Credits))
+</h3>
+
+@code{
+
+    public class Course
+    {
+        public string Code { get; set; } = "";
+
+        public string Title { get; set; } = "";
+
+        public int Credits { get; set; }
+    }
+
+    private List<Course> courses = new()
+    {
+        new Course
+        {
+            Code="CEN401",
+            Title="Computer Networks",
+            Credits=3
+        },
+
+        new Course
+        {
+            Code="CEN403",
+            Title="Operating Systems",
+            Credits=3
+        },
+
+        new Course
+        {
+            Code="CEN405",
+            Title="Embedded Systems",
+            Credits=2
+        },
+
+        new Course
+        {
+            Code="CEN407",
+            Title="Artificial Intelligence",
+            Credits=3
+        },
+
+        new Course
+        {
+            Code="CEN409",
+            Title="Project Management",
+            Credits=2
+        }
+    };
+
+}

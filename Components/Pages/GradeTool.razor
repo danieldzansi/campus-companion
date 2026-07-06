@@ -1,0 +1,58 @@
+
+@page "/grade-tool"
+
+@rendermode InteractiveServer
+
+<PageTitle>Grade Tool</PageTitle>
+
+<h1>CA + Exam Grade Tool</h1>
+
+<div class="mb-3">
+    <label>CA Score (40%)</label><br />
+    <input type="number"
+           @bind="caScore"
+           @bind:event="oninput" />
+</div>
+
+<div class="mb-3">
+    <label>Exam Score (60%)</label><br />
+    <input type="number"
+           @bind="examScore"
+           @bind:event="oninput" />
+</div>
+
+<hr />
+
+<h3>Final Mark: @FinalMark</h3>
+
+@if (FinalMark >= 70)
+{
+    <p style="color:green;">First Class</p>
+}
+else if (FinalMark >= 60)
+{
+    <p style="color:blue;">Second Upper</p>
+}
+else if (FinalMark >= 50)
+{
+    <p style="color:orange;">Second Lower</p>
+}
+else if (FinalMark >= 40)
+{
+    <p>Pass</p>
+}
+else
+{
+    <p style="color:red;">Fail</p>
+}
+
+@code {
+
+    private double caScore;
+
+    private double examScore;
+
+    private double FinalMark => caScore * 0.4 + examScore * 0.6;
+
+}
+

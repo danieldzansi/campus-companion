@@ -1,0 +1,73 @@
+@page "/id-card"
+
+<PageTitle>Student ID</PageTitle>
+
+<h1>Student ID Cards</h1>
+
+<hr />
+
+<!-- Student 1 -->
+<h3>Student 1</h3>
+
+<p><strong>Full Name:</strong> @fullName</p>
+
+<p><strong>Index Number:</strong> @indexNumber</p>
+
+<p><strong>Programme:</strong> @programme</p>
+
+<p><strong>Level:</strong> @level</p>
+
+@if (isFinalYear)
+{
+    <p style="color:green;">
+        Final-year student
+    </p>
+}
+
+<p>
+    Contact:
+    daniel@@gctu.edu.gh
+</p>
+
+<hr />
+
+<!-- Student 2 -->
+<h3>Student 2</h3>
+
+<p><strong>Full Name:</strong> @fullName2</p>
+
+<p><strong>Index Number:</strong> @indexNumber2</p>
+
+<p><strong>Programme:</strong> @programme2</p>
+
+<p><strong>Level:</strong> @level2</p>
+
+@if (isFinalYear2)
+{
+    <p style="color:green;">
+        Final-year student
+    </p>
+}
+
+<p>
+    Contact:
+    ama@@gctu.edu.gh
+</p>
+
+@code {
+
+    // Student 1
+    private string fullName = "Daniel Mensah Dzansi";
+    private string indexNumber = "BCS230123";
+    private string programme = "BSc Computer Engineering";
+    private int level = 400;
+    private bool isFinalYear = true;
+
+    // Student 2
+    private string fullName2 = "Ama Serwaa";
+    private string indexNumber2 = "BCS230456";
+    private string programme2= "BSc Information Technology";
+    private int level2 = 300;
+    private bool isFinalYear2 = false;
+}
+

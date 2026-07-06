@@ -1,0 +1,54 @@
+@using Microsoft.AspNetCore.Components
+
+<div class="card m-2 p-3 shadow-sm">
+    <h4>@Code</h4>
+
+    <p><strong>Title:</strong> @Title</p>
+
+    <p><strong>Credits:</strong> @Credits</p>
+
+    <p><strong>Semester:</strong> @Semester</p>
+
+    @if (!IsOpen)
+    {
+        <p style="color:red;font-weight:bold;">
+            CLOSED
+        </p>
+    }
+
+    @if (IsOpen)
+    {
+        <button class="btn btn-success btn-sm"
+                @onclick="Register">
+            Register
+        </button>
+    }
+
+</div>
+
+@code {
+
+    [Parameter, EditorRequired]
+    public string Code { get; set; } = "";
+
+    [Parameter]
+    public string Title { get; set; } = "";
+
+    [Parameter]
+    public int Credits { get; set; }
+
+    [Parameter]
+    public bool IsOpen { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnRegister { get; set; }
+
+    [CascadingParameter]
+    public string Semester { get; set; } = "";
+
+    private async Task Register()
+    {
+        await OnRegister.InvokeAsync(Code);
+    }
+
+}

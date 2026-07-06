@@ -1,0 +1,119 @@
+@page "/registration"
+
+@rendermode InteractiveServer
+
+<PageTitle>Registration Board</PageTitle>
+
+<CascadingValue Value="semester">
+
+    <h1>Course Registration Board</h1>
+
+    @foreach (var course in courses)
+    {
+        <CourseCard
+            Code="@course.Code"
+            Title="@course.Title"
+            Credits="@course.Credits"
+            IsOpen="@course.IsOpen"
+            OnRegister="HandleRegister" />
+    }
+
+    <Panel Title="My Selection">
+
+        <p><strong>Selected Courses</strong></p>
+
+        <ul>
+
+            @foreach (var courseCode in selectedCourses)
+            {
+                <li>@courseCode</li>
+            }
+
+        </ul>
+
+        <p>
+
+            <strong>Total Credits:</strong>
+
+            @SelectedCredits
+
+        </p>
+
+    </Panel>
+
+</CascadingValue>
+
+@code {
+
+    private string semester = "Semester 2, 2025/2026";
+
+    public class Course
+    {
+        public string Code { get; set; } = "";
+
+        public string Title { get; set; } = "";
+
+        public int Credits { get; set; }
+
+        public bool IsOpen { get; set; }
+    }
+
+    private List<Course> courses = new()
+    {
+        new Course
+        {
+            Code="CEN401",
+            Title="Computer Networks",
+            Credits=3,
+            IsOpen=true
+        },
+
+        new Course
+        {
+            Code="CEN403",
+            Title="Operating Systems",
+            Credits=3,
+            IsOpen=true
+        },
+
+        new Course
+        {
+            Code="CEN405",
+            Title="Embedded Systems",
+            Credits=2,
+            IsOpen=false
+        },
+
+        new Course
+        {
+            Code="CEN407",
+            Title="Artificial Intelligence",
+            Credits=3,
+            IsOpen=true
+        },
+
+        new Course
+        {
+            Code="CEN409",
+            Title="Project Management",
+            Credits=2,
+            IsOpen=false
+        }
+    };
+
+    private List<string> selectedCourses = new();
+
+    private void HandleRegister(string code)
+    {
+        if (!selectedCourses.Contains(code))
+        {
+            selectedCourses.Add(code);
+        }
+    }
+
+    private int SelectedCredits =>
+        courses
+            .Where(c => selectedCourses.Contains(c.Code))
+            .Sum(c => c.Credits);
+
+}
